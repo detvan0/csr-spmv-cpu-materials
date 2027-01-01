@@ -35,3 +35,19 @@ CSR2 上游主要提供 ICC 和 GCC 构建参数。其优化程序使用了 POSI
 
 本地工程应放在全英文路径，例如 `D:\course-projects\repos`，避免 MinGW
 链接器处理中文输出路径时出现问题。
+
+## 成员 B 正式实验环境（2027-01-01）
+
+以下是 B 的实际测速主机，不与上面的 A 主机混用：
+
+- CPU：Intel Core Ultra 5 125H，14 个物理核心、18 个逻辑处理器。
+- 内存：31.52 GiB（Windows 可见内存）。
+- OS：Windows 11 家庭中文版，10.0.26200，64 位。
+- 编译器：MinGW-w64 GCC 8.1.0，x86_64-win32-seh。
+- flags：`-std=c++17 -O3 -march=native -fopenmp -Wall -Wextra -Wpedantic`。
+- Python 3.12.16，Git 2.47.1.windows.1。
+- 正式线程：1、2、4、8、16，`OMP_DYNAMIC=FALSE`；未设置线程绑核。
+- 计时：`omp_get_wtime()`。初版 MinGW 8 `steady_clock` 的零时间失败见 E-002。
+
+E-003 的构建命令、原始 CSV 内 CPU 标识和完整复现命令见
+`results/raw/2027-01-01-openmp-stage1/run_metadata.json`。
