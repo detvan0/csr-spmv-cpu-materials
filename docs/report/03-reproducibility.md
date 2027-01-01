@@ -112,3 +112,55 @@ python docs/report/figures/plot_results.py
 
 若 Windows 运行时报缺少 OpenMP/MinGW DLL，把编译器的 `bin` 目录加入 PATH。
 一键脚本会为它启动的子进程临时执行这一设置，不修改系统环境变量。
+
+## 8. 最终核心提交的 E-004 复核
+
+E-004 在新的干净 detached worktree 中检出合并后的最终核心提交：
+
+```sh
+git checkout b4991b924493efedd180259294de4a6b6a2b875c
+```
+
+以下三个内核相关文件与 A 的冻结提交
+`13ba4ed077e47905e67389a32b5a9e32ec6d545e` 比较均无差异：
+
+```text
+CPU/CSR_SPMV.cpp
+CPU/csr_spmv_kernels.cpp
+CPU/csr_spmv_kernels.hpp
+```
+
+在本次 Windows 主机上，从最终核心 worktree 根目录执行的完整命令为：
+
+```powershell
+python scripts/reproduce.py --compiler D:/mingw64/bin/g++.exe --output-dir D:/Users/33715/Documents/kimi/tasks/2027-01-01/19-51-25-7aa5220a/repos/csr-materials-final-recheck/results/raw/2027-01-01-openmp-stage1-final-recheck
+```
+
+该命令自动完成矩阵生成、两个驱动的构建、54 项正确性检查、270 次正式计时
+和 18 组汇总。构建 flags 与 E-003 相同：
+
+```text
+-std=c++17 -O3 -march=native -fopenmp -Wall -Wextra -Wpedantic
+```
+
+E-004 的 54/54 正确性配置通过，最大绝对误差为
+`1.0761183610874525e-13`；270 条计时均为正，18 组统计每组均有 15 次重复。
+重新生成的 9 组矩阵及向量 SHA-256 与 E-003 全部一致。逐项自动比较见：
+
+```text
+results/raw/2027-01-01-openmp-stage1-final-recheck/comparison_to_e003.json
+```
+
+16 线程结果及跨轮变化如下。E-003 仍是报告采用的正式结果，E-004 只作为最终
+核心提交的复现证据，不替换既有数据。
+
+| 矩阵 | E-003 串行中位数 | E-004 串行中位数 | E-003 OpenMP 16 线程中位数 | E-004 OpenMP 16 线程中位数 | E-003 加速比 | E-004 加速比 |
+|---|---:|---:|---:|---:|---:|---:|
+| perf_random | 1.9400 ms | 2.3200 ms | 0.6400 ms | 0.6200 ms | 3.031× | 3.742× |
+| perf_banded | 1.3200 ms | 1.2600 ms | 0.3400 ms | 0.3400 ms | 3.882× | 3.706× |
+| perf_uneven | 1.8800 ms | 1.9200 ms | 1.3400 ms | 1.2800 ms | 1.403× | 1.500× |
+
+对应加速比相对变化为 +23.45%、-4.55%、+6.91%。性能方向与 E-003 一致，
+但随机矩阵的串行基线和加速比波动较明显；随机矩阵 OpenMP 1 线程加速比本轮
+为 1.365×，4 与 8 线程均为 3.515×。因此不能把单次跨轮数值差异解释为代码
+变化，也不能声称性能随线程数严格单调提升。本轮没有修改内核或测法。
