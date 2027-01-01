@@ -1,0 +1,30 @@
+{
+  "executor": "F1ves3ven",
+  "core_commit": "b4991b924493efedd180259294de4a6b6a2b875c",
+  "kernel_commit": "13ba4ed077e47905e67389a32b5a9e32ec6d545e",
+  "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "os": "Windows 11 10.0.26200",
+  "compiler": "g++.exe (x86_64-win32-seh-rev0, Built by MinGW-W64 project) 8.1.0",
+  "flags": "-std=c++17 -O3 -march=native -fopenmp -Wall -Wextra -Wpedantic",
+  "python": "3.12.16",
+  "executed_at": "2027-01-01T21:09:37.568593+08:00",
+  "work_dir": "D:\\Users\\33715\\Documents\\kimi\\tasks\\2027-01-01\\19-51-25-7aa5220a\\repos\\CSR2-final-recheck\\build\\b-reproduction",
+  "output_dir": "D:\\Users\\33715\\Documents\\kimi\\tasks\\2027-01-01\\19-51-25-7aa5220a\\repos\\csr-materials-final-recheck\\results\\raw\\2027-01-01-openmp-stage1-final-recheck",
+  "data_dir": "D:\\Users\\33715\\Documents\\kimi\\tasks\\2027-01-01\\19-51-25-7aa5220a\\repos\\CSR2-final-recheck\\build\\b-reproduction\\data",
+  "threads": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "warmup": 10,
+  "repetitions": 15,
+  "iterations_per_repetition": 50,
+  "abs_tolerance": 1e-10,
+  "rel_tolerance": 1e-10,
+  "correctness_build_command": "D:/mingw64/bin/g++.exe -std=c++17 -O3 -march=native -fopenmp -Wall -Wextra -Wpedantic '-ID:\\Users\\33715\\Documents\\kimi\\tasks\\2027-01-01\\19-51-25-7aa5220a\\repos\\CSR2-final-recheck\\CPU' 'D:\\Users\\33715\\Documents\\kimi\\tasks\\2027-01-01\\19-51-25-7aa5220a\\repos\\CSR2-final-recheck\\tests\\csr_correctness.cpp' 'D:\\Users\\33715\\Documents\\kimi\\tasks\\2027-01-01\\19-51-25-7aa5220a\\repos\\CSR2-final-recheck\\CPU\\csr_spmv_kernels.cpp' -o 'D:\\Users\\33715\\Documents\\kimi\\tasks\\2027-01-01\\19-51-25-7aa5220a\\repos\\CSR2-final-recheck\\build\\b-reproduction\\csr_correctness.exe'",
+  "benchmark_build_command": "D:/mingw64/bin/g++.exe -std=c++17 -O3 -march=native -fopenmp -Wall -Wextra -Wpedantic '-ID:\\Users\\33715\\Documents\\kimi\\tasks\\2027-01-01\\19-51-25-7aa5220a\\repos\\CSR2-final-recheck\\CPU' 'D:\\Users\\33715\\Documents\\kimi\\tasks\\2027-01-01\\19-51-25-7aa5220a\\repos\\CSR2-final-recheck\\bench\\csr_benchmark.cpp' 'D:\\Users\\33715\\Documents\\kimi\\tasks\\2027-01-01\\19-51-25-7aa5220a\\repos\\CSR2-final-recheck\\CPU\\csr_spmv_kernels.cpp' -o 'D:\\Users\\33715\\Documents\\kimi\\tasks\\2027-01-01\\19-51-25-7aa5220a\\repos\\CSR2-final-recheck\\build\\b-reproduction\\csr_benchmark.exe'",
+  "reproduce_command": "'C:\\Users\\33715\\AppData\\Roaming\\kimi-desktop\\daimon-share\\daimon\\runtime\\python\\.venv\\Scripts\\python.exe' 'D:\\Users\\33715\\Documents\\kimi\\tasks\\2027-01-01\\19-51-25-7aa5220a\\repos\\CSR2-final-recheck\\scripts\\reproduce.py' --compiler D:/mingw64/bin/g++.exe --output-dir D:/Users/33715/Documents/kimi/tasks/2027-01-01/19-51-25-7aa5220a/repos/csr-materials-final-recheck/results/raw/2027-01-01-openmp-stage1-final-recheck",
+  "platform": "Windows-11-10.0.26200-SP0"
+}

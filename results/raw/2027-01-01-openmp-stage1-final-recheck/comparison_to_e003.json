@@ -1,0 +1,46 @@
+{
+  "experiment": "E-004",
+  "core_commit": "b4991b924493efedd180259294de4a6b6a2b875c",
+  "kernel_commit": "13ba4ed077e47905e67389a32b5a9e32ec6d545e",
+  "correctness_configurations_passed": 54,
+  "correctness_max_abs_error": 1.0761183610874525e-13,
+  "timing_rows": 270,
+  "summary_groups": 18,
+  "repetitions_per_group": 15,
+  "all_times_positive": true,
+  "manifest_hashes_match_e003": true,
+  "matrices": {
+    "perf_random": {
+      "e003_openmp16_median_ms": 0.6400012969970703,
+      "e004_openmp16_median_ms": 0.6199979782104492,
+      "e003_openmp16_speedup": 3.031240221,
+      "e004_openmp16_speedup": 3.741945656,
+      "speedup_relative_change_percent": 23.446028133182395,
+      "e004_serial_median_ms": 2.3199987411499023
+    },
+    "perf_banded": {
+      "e003_openmp16_median_ms": 0.3399991989135742,
+      "e004_openmp16_median_ms": 0.34000396728515625,
+      "e003_openmp16_speedup": 3.882361191,
+      "e004_openmp16_speedup": 3.70583698,
+      "speedup_relative_change_percent": -4.546826076080057,
+      "e004_serial_median_ms": 1.2599992752075195
+    },
+    "perf_uneven": {
+      "e003_openmp16_median_ms": 1.3399982452392578,
+      "e004_openmp16_median_ms": 1.2800025939941406,
+      "e003_openmp16_speedup": 1.402988421,
+      "e004_openmp16_speedup": 1.499996275,
+      "speedup_relative_change_percent": 6.9143731015866905,
+      "e004_serial_median_ms": 1.919999122619629
+    }
+  },
+  "qualitative_checks": {
+    "random_openmp1_speedup_e004": 1.364704529,
+    "random_openmp4_speedup_e004": 3.51515042,
+    "random_openmp8_speedup_e004": 3.51515042,
+    "uneven_openmp4_speedup_e004": 1.35211471,
+    "uneven_openmp8_speedup_e004": 1.391303597,
+    "uneven_openmp16_speedup_e004": 1.499996275
+  }
+}
