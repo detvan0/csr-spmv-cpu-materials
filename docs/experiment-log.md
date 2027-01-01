@@ -4,7 +4,7 @@
 
 | 编号 | 日期 | 执行人 | 核心 commit | 假设或改动 | 执行命令 | 环境 | 结果文件 | 结论 |
 |---|---|---|---|---|---|---|---|---|
-| E-001 |  |  |  | 基线复现 |  |  |  | 待完成 |
+| E-001 | 2027-01-01 | detvan0 | `085c37179f34a6af4fdeec4266800d7b1bd71da5` | 检查上游能否在 Windows/MinGW 直接构建 | `g++ -march=native -fopenmp -O2 CPU/CSR2_SPMV.cpp` | Ryzen 7 H 260；Windows 11；WinLibs GCC 16.2.0 | 本次仅做构建探测，无性能结果 | CSR2 源文件使用 MinGW 头文件未声明的 `aligned_alloc`；需要最小兼容层后才能做基线复现 |
 
 ## 记录约定
 
