@@ -9,8 +9,8 @@
 
 ## 核心仓库
 
-- Fork URL：完成 Fork 后填写
-- Fork 时间：
+- Fork URL：https://github.com/detvan0/CSR2
+- Fork 时间：2027-01-01
 - 首次基线复现 commit：
 
 ## 选择原因

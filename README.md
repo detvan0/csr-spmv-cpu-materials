@@ -5,7 +5,7 @@
 ## 仓库关系
 
 - 上游原始仓库：https://github.com/nulidangxueshen/CSR2
-- 核心 Fork：Fork 完成后填写
+- 核心 Fork：https://github.com/detvan0/CSR2
 - 资料仓库：https://github.com/detvan0/csr-spmv-cpu-materials
 
 ## 仓库分工
